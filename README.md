@@ -47,6 +47,8 @@ Publishing to AT Protocol and private Delta Chat sync are research only, not imp
 
 - **Snapshot-run pill (idea).** A snapshot upload or restore is a long transfer. Once real Drive operations exist, then while a snapshot or restore run is executing, show an Android 16 Live Update (promoted ongoing notification): the run's current step as the status-bar chip, with one action that returns to the run. It shows only during an active run and clears when it finishes; failures stay on the run screen. Google operations are build-disabled today, so no run can start yet. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built.
 
+- **User-owned Drive layout from Arzipku (idea, reference only).** Arzipku stores document files in one `Arzipku` folder in the user's Google Drive and metadata in a user-owned Google Sheet, asks only for the `drive.file` scope, keeps its Google token in memory, and runs a 30-day in-app trash before cleanup, while stating plainly that the Sheet metadata is plaintext. For tampung's Drive backup this is a production-shaped reference for minimal scope, a user-visible storage layout and deletion semantics, and a contrast with tampung's append-only default (stop at a storage budget instead of erasing history); the plaintext-metadata caveat carries over to any tampung metadata in user-visible files. Background: [Arzipku: family documents in your own Google Drive](https://vanipy.com/kaji/arzipku/). Nothing built.
+
 ## License
 
 AGPL-3.0-or-later for this project's original code. See [LICENSE](LICENSE). External libraries retain their own licenses.
