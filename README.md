@@ -43,6 +43,10 @@ The Android screen distinguishes in-memory local simulation, persistent local du
 
 Publishing to AT Protocol and private Delta Chat sync are research only, not implemented features. Generic code and research belong in this repository; credentials, OAuth tokens, private payloads and account-specific test evidence do not.
 
+## Roadmap ideas
+
+- **Snapshot-run pill (idea).** A snapshot upload or restore is a long transfer. Once real Drive operations exist, then while a snapshot or restore run is executing, show an Android 16 Live Update (promoted ongoing notification): the run's current step as the status-bar chip, with one action that returns to the run. It shows only during an active run and clears when it finishes; failures stay on the run screen. Google operations are build-disabled today, so no run can start yet. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built.
+
 ## License
 
 AGPL-3.0-or-later for this project's original code. See [LICENSE](LICENSE). External libraries retain their own licenses.
