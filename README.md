@@ -12,7 +12,21 @@ Read [the sourced research](research/data-architecture.md) and the follow-up [gr
 - Retention, storage budgets and cost visibility.
 - Threat limits: app-private Drive is not immutable storage. Authorized credentials can permanently delete history. A checksum is not encryption or authentication.
 
-## Current state
+## Backup defaults
+
+Create a new snapshot, verify downloaded bytes, preserve older snapshots. No automatic overwrite, pruning or deletion. Stop visibly at a storage budget instead of erasing recovery history. The first format is strictly for dummy notes, not real secrets. It enforces a 64 KiB snapshot limit and 100-note limit. The future live test adapter uses a 1 MiB experiment budget based on the current marked history listing, not a provider-enforced or cross-device atomic quota.
+
+The Android screen distinguishes in-memory local simulation, persistent local dummy notes, and disabled Google operations. Local simulation snapshots disappear when the process exits. OS cloud backup and device-transfer data are excluded so a system restore is not mistaken for the Drive test.
+
+Publishing to AT Protocol and private Delta Chat sync are research only, not implemented features. Generic code and research belong in this repository; credentials, OAuth tokens, private payloads and account-specific test evidence do not.
+
+## Roadmap ideas
+
+- **Snapshot-run pill (idea).** A snapshot upload or restore is a long transfer. Once real Drive operations exist, then while a snapshot or restore run is executing, show an Android 16 Live Update (promoted ongoing notification): the run's current step as the status-bar chip, with one action that returns to the run. It shows only during an active run and clears when it finishes; failures stay on the run screen. Google operations are build-disabled today, so no run can start yet. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #1.
+
+
+### Current state
+
 
 - Java snapshot codec and backup engine: **16 passing host tests** with synthetic data and an in-memory fake remote.
 - Separate Android source: `com.vanipy.tampung`, version 0.1.0, lowercase launcher, purpose icon and numeric badge. Local AtomicFile store, explicit snapshot/clear/restore steps, and an official AuthorizationClient/Drive REST adapter.
@@ -34,19 +48,6 @@ gradle -p android testDebugUnitTest lintDebug assembleDebug
 ```
 
 The GitHub Actions workflow builds a temporary debug APK only to run synthetic emulator tests. It does not release an APK or establish a stable release-signing identity. OAuth will need the certificate of the actual install build, not a guessed or changing CI debug certificate.
-
-## Backup defaults
-
-Create a new snapshot, verify downloaded bytes, preserve older snapshots. No automatic overwrite, pruning or deletion. Stop visibly at a storage budget instead of erasing recovery history. The first format is strictly for dummy notes, not real secrets. It enforces a 64 KiB snapshot limit and 100-note limit. The future live test adapter uses a 1 MiB experiment budget based on the current marked history listing, not a provider-enforced or cross-device atomic quota.
-
-The Android screen distinguishes in-memory local simulation, persistent local dummy notes, and disabled Google operations. Local simulation snapshots disappear when the process exits. OS cloud backup and device-transfer data are excluded so a system restore is not mistaken for the Drive test.
-
-Publishing to AT Protocol and private Delta Chat sync are research only, not implemented features. Generic code and research belong in this repository; credentials, OAuth tokens, private payloads and account-specific test evidence do not.
-
-## Roadmap ideas
-
-- **Snapshot-run pill (idea).** A snapshot upload or restore is a long transfer. Once real Drive operations exist, then while a snapshot or restore run is executing, show an Android 16 Live Update (promoted ongoing notification): the run's current step as the status-bar chip, with one action that returns to the run. It shows only during an active run and clears when it finishes; failures stay on the run screen. Google operations are build-disabled today, so no run can start yet. Below Android 16 it degrades to the normal ongoing notification. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #1.
-
 - **User-owned Drive layout from Arzipku (idea, reference only).** Arzipku stores document files in one `Arzipku` folder in the user's Google Drive and metadata in a user-owned Google Sheet, asks only for the `drive.file` scope, keeps its Google token in memory, and runs a 30-day in-app trash before cleanup, while stating plainly that the Sheet metadata is plaintext. For tampung's Drive backup this is a production-shaped reference for minimal scope, a user-visible storage layout and deletion semantics, and a contrast with tampung's append-only default (stop at a storage budget instead of erasing history); the plaintext-metadata caveat carries over to any tampung metadata in user-visible files. Background: [Arzipku: family documents in your own Google Drive](https://vanipy.com/kaji/arzipku/). Nothing built. Tracked as issue #2.
 
 ## License
