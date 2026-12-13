@@ -2,6 +2,8 @@
 
 Synthetic Android Google Drive backup-and-restore experiment, with public research on a local-first app data architecture.
 
+The roadmap is the [Roadmap ideas](#roadmap-ideas): one line per item, each pointing at its issue.
+
 ## Research
 
 Read [the sourced research](research/data-architecture.md) and the follow-up [gratis append-only backup options](research/gratis-append-only-backups.md), plus [Oracle Always Free suitability](research/oracle-always-free-backup.md):
