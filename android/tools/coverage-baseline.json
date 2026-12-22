@@ -1,0 +1,38 @@
+{
+ "totals": {
+  "instructions": 2010,
+  "branches": 160,
+  "functions": 74,
+  "lines": 193
+ },
+ "files": {
+  "instructions": {
+   "com/vanipy/tampung/DriveRemote.java": 539,
+   "com/vanipy/tampung/LocalStore.java": 116,
+   "com/vanipy/tampung/MainActivity.java": 956,
+   "com/vanipy/tampung/core/BackupEngine.java": 49,
+   "com/vanipy/tampung/core/SnapshotCodec.java": 350
+  },
+  "branches": {
+   "com/vanipy/tampung/DriveRemote.java": 46,
+   "com/vanipy/tampung/LocalStore.java": 8,
+   "com/vanipy/tampung/MainActivity.java": 48,
+   "com/vanipy/tampung/core/BackupEngine.java": 2,
+   "com/vanipy/tampung/core/SnapshotCodec.java": 56
+  },
+  "functions": {
+   "com/vanipy/tampung/DriveRemote.java": 11,
+   "com/vanipy/tampung/LocalStore.java": 6,
+   "com/vanipy/tampung/MainActivity.java": 45,
+   "com/vanipy/tampung/core/BackupEngine.java": 3,
+   "com/vanipy/tampung/core/SnapshotCodec.java": 9
+  },
+  "lines": {
+   "com/vanipy/tampung/DriveRemote.java": 48,
+   "com/vanipy/tampung/LocalStore.java": 15,
+   "com/vanipy/tampung/MainActivity.java": 69,
+   "com/vanipy/tampung/core/BackupEngine.java": 10,
+   "com/vanipy/tampung/core/SnapshotCodec.java": 51
+  }
+ }
+}

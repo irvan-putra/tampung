@@ -12,6 +12,10 @@ public final class SnapshotCodec {
     private static final int MAGIC = 0x44535031;
     private static final int VERSION = 1;
 
+    private SnapshotCodec() {
+        throw new AssertionError("no instances");
+    }
+
     public static final class Note {
         public final String id;
         public final String text;

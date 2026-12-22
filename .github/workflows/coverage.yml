@@ -32,13 +32,12 @@ jobs:
       - name: Unit tests under coverage, then the report
         working-directory: android
         run: gradle --no-daemon testDebugUnitTest jacocoTestReport
-      - name: Coverage gate verdict
+      # Hard: 100% on all four measures, and no file below its recorded count. The step fails the
+      # run, so a change that adds code without a test cannot land.
+      - name: Coverage gate
         if: always()
         working-directory: android
-        run: |
-          status=0
-          python3 tools/coverage-ratchet.py || status=$?
-          echo "gate verdict exit: $status (reported only until the suite reaches 100%)"
+        run: python3 tools/coverage-ratchet.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

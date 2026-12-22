@@ -7,7 +7,9 @@ import java.util.*;
 
 final class LocalStore implements BackupEngine.Local {
     private final AtomicFile file;
-    LocalStore(File dir) { file = new AtomicFile(new File(dir, "dummy-notes.bin")); }
+    LocalStore(File dir) { this(new AtomicFile(new File(dir, "dummy-notes.bin"))); }
+    /** Test seam: the File constructor's own file, exposed so the failWrite path can be reached. */
+    LocalStore(AtomicFile file) { this.file = file; }
     public List<SnapshotCodec.Note> read() throws Exception {
         if (!file.getBaseFile().exists()) return Collections.emptyList();
         try (InputStream in = file.openRead()) { return SnapshotCodec.decode(readBounded(in, SnapshotCodec.MAX_BYTES)); }

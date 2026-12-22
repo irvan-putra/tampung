@@ -11,8 +11,14 @@ import java.util.*;
 final class DriveRemote implements BackupEngine.Remote {
     static final long BUDGET_BYTES = 1024 * 1024;
     static final String SCOPE = "https://www.googleapis.com/auth/drive.appdata";
-    private static final String API = "https://www.googleapis.com/drive/v3/files";
+    /**
+     * Test seam: the real endpoint. A JVM test points this at a local stub server so the transport
+     * can be exercised without an account; the app ships the value above.
+     */
+    static String apiBase = "https://www.googleapis.com";
     private static final String MARKER = "tampung-synthetic-v1";
+    private static String filesUrl() { return apiBase + "/drive/v3/files"; }
+    private static String uploadUrl() { return apiBase + "/upload/drive/v3/files"; }
     private final String token;
     DriveRemote(String token) { this.token = token; }
     static final class Entry {
@@ -24,7 +30,7 @@ final class DriveRemote implements BackupEngine.Remote {
         do {
             String query="spaces=appDataFolder&pageSize=100&fields="+enc("nextPageToken,files(id,name,size,appProperties)");
             if (!page.isEmpty()) query += "&pageToken="+enc(page);
-            JSONObject response = new JSONObject(new String(request(API+"?"+query,"GET",null,null,512*1024), StandardCharsets.UTF_8));
+            JSONObject response = new JSONObject(new String(request(filesUrl()+"?"+query,"GET",null,null,512*1024), StandardCharsets.UTF_8));
             JSONArray files=response.optJSONArray("files");
             if (files!=null) for(int i=0;i<files.length();i++) {
                 JSONObject f=files.getJSONObject(i); JSONObject props=f.optJSONObject("appProperties");
@@ -49,14 +55,14 @@ final class DriveRemote implements BackupEngine.Remote {
         ByteArrayOutputStream body=new ByteArrayOutputStream();
         body.write(("--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+meta.toString()+"\r\n--"+boundary+"\r\nContent-Type: application/octet-stream\r\n\r\n").getBytes(StandardCharsets.UTF_8));
         body.write(bytes); body.write(("\r\n--"+boundary+"--\r\n").getBytes(StandardCharsets.UTF_8));
-        byte[] response=request("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id","POST",body.toByteArray(),"multipart/related; boundary="+boundary,65536);
+        byte[] response=request(uploadUrl()+"?uploadType=multipart&fields=id","POST",body.toByteArray(),"multipart/related; boundary="+boundary,65536);
         return new JSONObject(new String(response,StandardCharsets.UTF_8)).getString("id");
     }
     public byte[] download(String id) throws Exception {
         // Resolve ID only against current account's marked app-specific history.
         boolean found=false; for(Entry e:list()) if(e.id.equals(id)) { found=true; break; }
         if(!found) throw new IOException("Snapshot not found in this account's tampung history");
-        return request(API+"/"+enc(id)+"?alt=media","GET",null,null,SnapshotCodec.MAX_BYTES);
+        return request(filesUrl()+"/"+enc(id)+"?alt=media","GET",null,null,SnapshotCodec.MAX_BYTES);
     }
     private byte[] request(String address,String method,byte[] body,String contentType,int limit) throws Exception {
         HttpURLConnection connection=(HttpURLConnection)new URL(address).openConnection();

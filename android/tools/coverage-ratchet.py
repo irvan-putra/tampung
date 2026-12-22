@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Coverage ratchet over the merged (JVM + instrumented) JaCoCo report.
+"""Coverage ratchet over the JVM unit-test JaCoCo report.
 
-Why a ratchet and not a fixed number
-------------------------------------
-The target is 100% lines and branches, with no exclusions and no ignore list. That is where this
-ends. It is not where it starts: PythonBridge, the engine and the model wrappers' success path
-only become measurable once the instrumented classes run on an emulator, so a 1.0 gate switched on
-today would fail on code nobody has written a test for yet and would say nothing about whether
-anything got worse.
+Why both a ratchet and a 100% rule
+----------------------------------
+The target is 100% instructions, branches, functions and lines, with no exclusions and no ignore
+list, and the suite reaches it: this gate now holds that line rather than climbing towards it.
 
-A ratchet keeps the gate honest in the meantime: every file's covered line count is recorded, and
-a run fails when any file covers fewer lines than its record or covers nothing at all. Coverage
-can only go up, and the end state is still 1.0 rather than a lower bar someone picked once.
+The ratchet is what makes the 100% rule survive the next change. Every file's covered count is
+recorded, and a run fails when any file covers fewer than its record or covers nothing at all.
+Coverage can only go up, and the end state stays 1.0 rather than a lower bar someone picked once.
 
 Per file, not only the total: a total alone lets a new file at zero hide behind a file that
 improved. Each source file is checked against its own recorded figure, so a new file starts at its
@@ -45,9 +42,8 @@ Usage
     python3 tools/coverage-ratchet.py --update         # raise the baseline
     python3 tools/coverage-ratchet.py --print-baseline # show the JSON, write nothing
 
-It lives beside coverage-summary.py and coverage-missed.py, the two scripts the same job runs on
-the same report. The repository's Python check covers the root tools/ directory (the app's Python
-side) at 100%; this is build tooling for the Android half, like device-coverage.sh.
+It is build tooling for the Android half of the repository: the app's own Python lives under
+tests/ and is checked by the root workflow, not here.
 """
 
 import argparse
