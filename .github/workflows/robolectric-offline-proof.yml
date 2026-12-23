@@ -37,6 +37,8 @@ jobs:
       - name: Run all tests with no network
         working-directory: android
         run: |
+          GRADLE_BIN="$(command -v gradle)"
+          echo "Gradle binary: $GRADLE_BIN"
           export GRADLE_USER_HOME="$HOME/.gradle"
           if sudo -n unshare -n true 2>/dev/null; then
             echo "network namespace: sudo unshare -n"
@@ -48,7 +50,7 @@ jobs:
             echo "no network namespace available: running with Gradle --offline only"
             NET=""
           fi
-          $NET sh -c 'ip link set lo up 2>/dev/null; echo "interfaces:"; cat /proc/net/dev; gradle --no-daemon --offline -g "$GRADLE_USER_HOME" -ProbolectricBundleDir=build/robolectric-bundle :app:testDebugUnitTest'
+          $NET sh -c 'ip link set lo up 2>/dev/null; echo "interfaces:"; cat /proc/net/dev; "$1" --no-daemon --offline -g "$GRADLE_USER_HOME" -ProbolectricBundleDir=build/robolectric-bundle :app:testDebugUnitTest' sh "$GRADLE_BIN"
       - name: Summarise the test results
         if: always()
         run: |
