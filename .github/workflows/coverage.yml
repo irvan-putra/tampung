@@ -29,6 +29,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-${{ hashFiles('android/app/build.gradle', 'android/build.gradle', 'android/settings.gradle', 'android/gradle.properties') }}
       - name: Unit tests under coverage, then the report
         working-directory: android
         run: gradle --no-daemon testDebugUnitTest jacocoTestReport
