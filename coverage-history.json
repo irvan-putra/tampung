@@ -16,6 +16,22 @@
    "branches": 100.0,
    "functions": 100.0,
    "lines": 100.0
+  },
+  {
+   "run_id": "51946661168",
+   "run_at": "2026-12-26T12:23:24Z",
+   "statements": 100.0,
+   "statements_covered": 2010,
+   "statements_total": 2010,
+   "branches": 100.0,
+   "branches_covered": 160,
+   "branches_total": 160,
+   "functions": 100.0,
+   "functions_covered": 74,
+   "functions_total": 74,
+   "lines": 100.0,
+   "lines_covered": 193,
+   "lines_total": 193
   }
  ]
 }
