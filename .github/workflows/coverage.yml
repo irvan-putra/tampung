@@ -37,11 +37,16 @@ jobs:
         with:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-${{ runner.os }}-${{ hashFiles('android/app/build.gradle', 'android/build.gradle', 'android/settings.gradle', 'android/gradle.properties') }}
-      - name: Unit tests under coverage, then the report
+      # The tests, then the report, then the gate, each judging what it found. The report used to
+      # ride in the same Gradle invocation as the tests, so a failing suite produced no report at
+      # all and the recorder had nothing to record.
+      - name: Unit tests under coverage
         working-directory: android
-        run: gradle --no-daemon testDebugUnitTest jacocoTestReport
-      # Hard: 100% on all four measures, and no file below its recorded count. The step fails the
-      # run, so a change that adds code without a test cannot land.
+        run: gradle --no-daemon testDebugUnitTest
+      - name: The JaCoCo report, whatever the tests did
+        if: always()
+        working-directory: android
+        run: gradle --no-daemon jacocoTestReport
       - name: Coverage gate
         if: always()
         working-directory: android
