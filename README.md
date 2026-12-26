@@ -52,6 +52,8 @@ gradle -p android testDebugUnitTest lintDebug assembleDebug
 The GitHub Actions workflow builds a temporary debug APK only to run synthetic emulator tests. It does not release an APK or establish a stable release-signing identity. OAuth will need the certificate of the actual install build, not a guessed or changing CI debug certificate.
 - **User-owned Drive layout from Arzipku (idea, reference only).** Arzipku stores document files in one `Arzipku` folder in the user's Google Drive and metadata in a user-owned Google Sheet, asks only for the `drive.file` scope, keeps its Google token in memory, and runs a 30-day in-app trash before cleanup, while stating plainly that the Sheet metadata is plaintext. For tampung's Drive backup this is a production-shaped reference for minimal scope, a user-visible storage layout and deletion semantics, and a contrast with tampung's append-only default (stop at a storage budget instead of erasing history); the plaintext-metadata caveat carries over to any tampung metadata in user-visible files. Background: [Arzipku: family documents in your own Google Drive](https://vanipy.com/kaji/arzipku/). Nothing built. Tracked as issue #2.
 
+- [#3 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/tampung/issues/3)
+
 ## License
 
 AGPL-3.0-or-later for this project's original code. See [LICENSE](LICENSE). External libraries retain their own licenses.
