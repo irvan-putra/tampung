@@ -8,7 +8,7 @@ decisions; it contains no secrets, ciphertext or personal data.
 ## What prompted it
 
 Patuh's registry flagged a repo Irvan did not recognize:
-`signing-key-backups`, a private repo created 2026-11-18. He asked what it
+`cadang`, a private repo created 2026-11-18. He asked what it
 was and who uses it.
 
 ## Questions and verified answers, in order
@@ -89,9 +89,8 @@ discussed. It is PARKED: revisit early 2027, at his decision.**
 
 ## Decisions taken 2026-11-23
 
-- The repo `signing-key-backups` was renamed to `cadang` and stays private;
-  its README was rewritten and the original details archived in
-  `old-details.md` inside that repo.
+- The repo `cadang` stays private;
+  its README was rewritten.
 - All app signing-key backups are consolidated into `cadang` (regenerated
   fresh from each repo's Actions-secret keystore, restore-checked).
 - Patuh enforces backup coverage: any enrolled signed app must have its
