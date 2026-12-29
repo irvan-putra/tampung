@@ -24,6 +24,19 @@ jobs:
           key: robolectric-${{ runner.os }}-${{ hashFiles('android/app/build.gradle', 'android/build.gradle', 'android/settings.gradle', 'android/gradle.properties') }}
       - run: java RunTests.java "$GITHUB_WORKSPACE"
       - run: gradle -p android testDebugUnitTest lintDebug assembleDebug
+      - name: Keep the unit test report
+        # always(): a failing test is the one whose report matters, and an upload
+        # that only runs when everything passed keeps nothing on the run that
+        # needs it. 2026-12-29: a ConvertPanelTest failure in tengok left no XML,
+        # so the assertion's own message was never captured (same shape as
+        # bidik's unit-check).
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: error
+          retention-days: 7
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
