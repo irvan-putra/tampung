@@ -35,7 +35,7 @@ Publishing to AT Protocol and private Delta Chat sync are research only, not imp
 - Google operations are **disabled at build time** (`DRIVE_CONFIGURED=false`). They must remain disabled until developer OAuth setup and install-certificate registration are complete. Tokens stay in memory and there is no delete/update endpoint in the adapter. This does not restrict what a compromised authorized credential could do through Google's API.
 - Android debug build, lint and API 35 Pixel 2 emulator local smoke passed for [070b57b](https://github.com/irvan-putra/tampung/commit/070b57b4232828006a366e6a08de6c54fb873d33): [qualification run](https://github.com/irvan-putra/tampung/actions/runs/44307668287). The UI test generated dummy notes, created a local snapshot, cleared the local notes, restored both exact fields and verified both Google controls disabled. Emulator screenshots were inspected for readable initial, restored and disabled-Google states. This is not a phone or Google backup claim. There is no published APK release.
 
-**No OAuth project, genuine Google upload/restore, account selection, reinstall recovery, Android-device test or production security review has been verified. No accounts, paid services or billing have been connected.**
+### No OAuth project, genuine Google upload/restore, account selection, reinstall recovery, Android-device test or production security review has been verified. No accounts, paid services or billing have been connected.
 
 Run the host checks with JDK 11 or later:
 
@@ -55,7 +55,7 @@ The GitHub Actions workflow builds a temporary debug APK only to run synthetic e
 - [#3 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/tampung/issues/3)
 - [#4 Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/tampung/issues/4)
 
-**The app**
+### The app
 
 - [Snapshot-run pill](https://github.com/irvan-putra/tampung/issues/1)
 - [User-owned Drive layout from Arzipku](https://github.com/irvan-putra/tampung/issues/2)
