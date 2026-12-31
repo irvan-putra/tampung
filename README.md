@@ -55,6 +55,11 @@ The GitHub Actions workflow builds a temporary debug APK only to run synthetic e
 - [#3 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/tampung/issues/3)
 - [#4 Mutation testing: PIT on the JVM unit tests, the gate and the first measurement](https://github.com/irvan-putra/tampung/issues/4)
 
+**The app**
+
+- [Snapshot-run pill](https://github.com/irvan-putra/tampung/issues/1)
+- [User-owned Drive layout from Arzipku](https://github.com/irvan-putra/tampung/issues/2)
+
 ## License
 
 AGPL-3.0-or-later for this project's original code. See [LICENSE](LICENSE). External libraries retain their own licenses.
